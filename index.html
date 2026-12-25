@@ -3,56 +3,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SEKTÖR-09 // GİZLİ ARŞİV</title>
+<title>ANOMALİ ARŞİVİ // GİZLİ VERİTABANI</title>
 <style>
-  body { background-color: #050505; color: #33ff33; font-family: 'Courier New', monospace; padding: 20px; line-height: 1.6; }
-  .box { border: 1px solid #33ff33; padding: 20px; max-width: 700px; margin: 30px auto; box-shadow: 0 0 15px rgba(51, 255, 51, 0.2); }
-  h1 { border-bottom: 1px dashed #33ff33; padding-bottom: 10px; font-size: 20px; }
-  .warning { color: #ff3333; font-weight: bold; }
-  .file { border: 1px solid #1a801a; padding: 12px; margin: 15px 0; cursor: pointer; background: #0a0f0a; }
-  .file:hover { background: #112211; }
-  #secret-content { display: none; margin-top: 15px; padding: 15px; border-left: 3px solid #ff3333; color: #cccccc; background: #0d0d0d; }
-  input { background: #000; border: 1px solid #33ff33; color: #33ff33; padding: 8px; font-family: inherit; }
-  button { background: #33ff33; color: #000; border: none; padding: 8px 15px; font-family: inherit; font-weight: bold; cursor: pointer; }
+  body { background-color: #0b0c10; color: #d1d5db; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; line-height: 1.7; }
+  header { background-color: #12141a; border-bottom: 2px solid #991b1b; padding: 25px 20px; text-align: center; }
+  .badge { background: #991b1b; color: #fff; font-size: 11px; font-weight: bold; padding: 4px 10px; letter-spacing: 2px; border-radius: 3px; text-transform: uppercase; }
+  h1 { margin: 12px 0 5px; font-size: 28px; letter-spacing: 3px; color: #f3f4f6; font-family: 'Courier New', monospace; }
+  .subtitle { color: #9ca3af; font-size: 13px; margin: 0; }
+  .container { max-width: 780px; margin: 30px auto; padding: 0 20px; }
+  .card { background: #161821; border: 1px solid #262936; border-left: 4px solid #991b1b; border-radius: 6px; padding: 20px; margin-bottom: 20px; transition: 0.2s; }
+  .card:hover { border-color: #4b5563; }
+  .card-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+  .case-id { font-family: 'Courier New', monospace; color: #ef4444; font-weight: bold; font-size: 14px; }
+  .threat { font-size: 11px; padding: 3px 8px; border-radius: 4px; background: #27272a; color: #fca5a5; border: 1px solid #7f1d1d; }
+  h2 { margin: 8px 0; font-size: 19px; color: #ffffff; }
+  .content { display: none; margin-top: 15px; padding-top: 15px; border-top: 1px solid #262936; font-size: 15px; color: #d1d5db; }
+  .redacted { background-color: #000; color: #000; padding: 0 6px; border-radius: 2px; cursor: pointer; transition: 0.3s; user-select: none; }
+  .redacted:hover, .redacted.revealed { background-color: #27272a; color: #fca5a5; }
+  .lock-box { margin-top: 15px; background: #0f1016; padding: 15px; border-radius: 5px; border: 1px dashed #4b5563; }
+  input { background: #1f2937; border: 1px solid #374151; color: #fff; padding: 9px 12px; border-radius: 4px; outline: none; width: 180px; }
+  button { background: #991b1b; color: #fff; border: none; padding: 9px 16px; border-radius: 4px; font-weight: bold; cursor: pointer; margin-left: 5px; }
+  button:hover { background: #b91c1c; }
+  footer { text-align: center; padding: 30px; font-size: 12px; color: #6b7280; border-top: 1px solid #1f2937; margin-top: 40px; }
 </style>
 </head>
 <body>
-<div class="box">
-  <p class="warning">[!] UYARI: YETKİSİZ ERİŞİM TESPİT EDİLDİ</p>
-  <h1>SEKTÖR-09 // KAYIP VERİ VE ANOMALİ ARŞİVİ</h1>
-  <p>Sistem durumu: <span style="color:#fff">ÇEVRİMİÇİ</span> | Sızdırılan Dosya Sayısı: 02</p>
-  
-  <div class="file" onclick="toggleFile('f1')">
-    <strong>[DOSYA #001]</strong> 14.11.1998 - Gece 03:14 Frekans Kesintisi (Açmak için dokun)
-    <div id="f1" style="display:none; margin-top:10px; color:#bbb;">
-      <strong>Kayıt Özeti:</strong> Karadeniz bölgesindeki verici istasyonunda 4 dakika boyunca kimliği belirsiz bir sinyal kaydedildi. Nöbetçi teknisyenin bıraktığı son notta sadece şu rakamlar yazılıydı: <strong>1998</strong>
+
+<header>
+  <span class="badge">YETKİSİZ ERİŞİM // SEVİYE 4</span>
+  <h1>ANOMALİ ARŞİVİ</h1>
+  <p class="subtitle">Kayıt Dışı Olaylar, Sızdırılan Belgeler ve Açıklanamayan Vakalar Veritabanı</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCase('c1')">
+      <div>
+        <span class="case-id">VAKA #001 • 14.11.1998</span>
+        <h2>Gece 03:14 Frekans Kesintisi</h2>
+      </div>
+      <span class="threat">TEHDİT: ORTA</span>
+    </div>
+    <div id="c1" class="content">
+      <p><strong>Olay Yeri:</strong> Karadeniz Bölgesi, <span class="redacted" onclick="this.classList.toggle('revealed')">[GİZLİ İSTASYON - RİZE]</span> Verici Merkezi.</p>
+      <p><strong>Rapor:</strong> Gece saat 03:14'te tüm ulusal yayınlar 4 dakika 12 saniye boyunca kesilmiş, yerine insan sesine benzemeyen ritmik bir uğultu yayınlanmıştır. Nöbetçi teknisyen sabah yerinde bulunamamış, masasında yalnızca <strong>1998</strong> rakamının kazındığı bir kaset bırakmıştır.</p>
+      <p style="font-size:12px; color:#9ca3af;"><em>*Sansürlü alanları okumak için siyah bantların üzerine dokunun.</em></p>
     </div>
   </div>
 
-  <div class="file">
-    <strong>[DOSYA #002 - ŞİFRELİ]</strong> Toroslar Baz İstasyonu #44<br><br>
-    <input type="text" id="pass" placeholder="Erişim şifresini girin...">
-    <button onclick="checkPass()">DOSYAYI AÇ</button>
-    <div id="secret-content">
-      <strong>[ERİŞİM ONAYLANDI]</strong><br>
-      Ekip istasyona ulaştığında kapılar içeriden kilitliydi. Telsizden gelen son ses kaydında arka planda insan sesine benzemeyen fısıltılar duyuluyor... <em>(Devamı yakında yüklenecek)</em>
+  <div class="card">
+    <div class="card-header" onclick="toggleCase('c2')">
+      <div>
+        <span class="case-id">VAKA #002 • ŞİFRELİ DOSYA</span>
+        <h2>Toroslar Baz İstasyonu #44 Kayıtları</h2>
+      </div>
+      <span class="threat">TEHDİT: YÜKSEK</span>
+    </div>
+    <div id="c2" class="content">
+      <p>Bu dosya yüksek gizlilik derecesine sahiptir. Görüntülemek için güvenlik anahtarını girin.</p>
+      <div class="lock-box">
+        <input type="text" id="passInput" placeholder="Erişim kodu...">
+        <button onclick="unlockCase()">KİLİDİ AÇ</button>
+        <div id="secretData" style="display:none; margin-top:15px; color:#fca5a5;">
+          <strong>[ERİŞİM ONAYLANDI]</strong><br>
+          Arama kurtarma ekibi istasyona ulaştığında çelik kapı içeriden kaynakla kapatılmıştı. Telsiz kayıtlarının son 10 saniyesinde duyulan fısıltı: <em>"Aşağıdaki şey sinyal göndermiyor, bizi dinliyor..."</em>
+        </div>
+      </div>
     </div>
   </div>
+
 </div>
 
+<footer>
+  ANOMALİ ARŞİVİ © 2026 // Tüm belgeler anonim kaynaklarca sızdırılmıştır.
+</footer>
+
 <script>
-function toggleFile(id) {
-  var x = document.getElementById(id);
-  x.style.display = (x.style.display === "none") ? "block" : "none";
+function toggleCase(id) {
+  var el = document.getElementById(id);
+  el.style.display = (el.style.display === "block") ? "none" : "block";
 }
-function checkPass() {
-  var p = document.getElementById("pass").value;
-  if(p === "1998") {
-    document.getElementById("secret-content").style.display = "block";
+function unlockCase() {
+  var val = document.getElementById("passInput").value.trim();
+  if (val === "1998") {
+    document.getElementById("secretData").style.display = "block";
   } else {
-    alert("HATALI ŞİFRE! İpucu: Dosya #001'i dikkatli oku.");
+    alert("ERİŞİM REDDEDİLDİ! İpucu: Vaka #001 içindeki rakamı kontrol et.");
   }
 }
 </script>
+
 </body>
 </html>
